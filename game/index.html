@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Midnight Menagerie — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%232ee6c8' stroke-width='12'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%23ffc94d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="title">The Midnight Menagerie</div>
+      <div id="subtitle">spot the difference</div>
+    </div>
+    <div id="levelBox">
+      <div id="levelName">Lantern Night Market</div>
+      <div id="levelSub">Level 1 of 4 · Easy</div>
+    </div>
+    <div id="counter" title="Differences still hiding">
+      <span id="counterNum">10</span><span id="counterLabel">still hiding</span>
+    </div>
+    <div id="stats">
+      <div class="stat"><label>Score</label><b id="score">0</b></div>
+      <div class="stat"><label>Time</label><b id="timer">0:00</b></div>
+      <div class="stat"><label>Hints</label><b id="hints">3</b></div>
+    </div>
+    <nav id="tools">
+      <button id="btnHint" title="Hint (H)">✦ Hint</button>
+      <button id="btnMag" title="Magnifier (G)">⌕ Loupe</button>
+      <button id="btnPause" title="Pause (P)">❚❚</button>
+      <button id="btnSound" title="Sound (M)">♪</button>
+      <button id="btnHelp" title="How to play (?)">?</button>
+      <button id="btnMenu" title="Level gallery">☰ Levels</button>
+    </nav>
+  </header>
+  <div id="progressWrap"><div id="progressBar"></div><span id="progressText">0 of 10 found</span></div>
+  <main id="stage">
+    <figure class="panelBox">
+      <canvas id="panelA" width="560" height="460" aria-label="Original picture"></canvas>
+      <figcaption>ORIGINAL</figcaption>
+    </figure>
+    <div id="versus">vs</div>
+    <figure class="panelBox">
+      <canvas id="panelB" width="560" height="460" aria-label="Changed picture"></canvas>
+      <figcaption>CHANGED</figcaption>
+    </figure>
+    <canvas id="loupe" width="190" height="190" hidden></canvas>
+    <div id="overlay" hidden></div>
+  </main>
+  <footer id="status">Click a difference in either picture. Wrong clicks cost 25 points and 5 seconds. Arrow keys move the ring, Enter marks, H hints, G loupe, P pauses.</footer>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
